@@ -1,19 +1,23 @@
 @import 'tailwindcss';
 
 @theme {
-	/* Palette (DESIGN.md §2) */
-	--color-cream: #f6efe3;
-	--color-paper: #fbf7ef;
-	--color-line: #e2d6c3;
-	--color-wood-light: #c9a27a;
-	--color-wood: #a97c50;
-	--color-wood-dark: #6f4e37;
-	--color-ink: #3a2e26;
-	--color-ink-muted: #7a6a5c;
-	--color-accent: #c4693f;
-	--color-sage: #8fa382;
-	--color-player-1: #c4693f;
-	--color-player-2: #5e7f6b;
+	/* Palette: Soft White + Modern Pink (DESIGN.md §2) */
+	--color-bg: #f8f5f7;
+	--color-surface: #ffffff;
+	--color-surface-muted: #f2ecef;
+	--color-line: #e7dde2;
+	--color-border-control: #8a7782;
+	--color-table: #efe9ec;
+	--color-frame: #d6cbd1;
+	--color-frame-dark: #7a6872;
+	--color-ink: #231920;
+	--color-ink-muted: #695a63;
+	--color-accent: #cc3167;
+	--color-accent-hover: #b52658;
+	--color-accent-soft: #fcecf2;
+	--color-sage: #377d62;
+	--color-player-1: #cc3167;
+	--color-player-2: #2d677b;
 
 	/* Typography (DESIGN.md §2) */
 	--font-display: 'Fraunces Variable', Georgia, serif;
@@ -32,16 +36,54 @@
 	--radius-md: 12px;
 	--radius-lg: 20px;
 
-	/* Shadows: warm brown, never pure black (DESIGN.md §2) */
-	--shadow-rest: 0 1px 2px rgba(58, 46, 38, 0.28), 0 2px 5px rgba(58, 46, 38, 0.18);
-	--shadow-lift: 0 10px 18px rgba(58, 46, 38, 0.26), 0 3px 6px rgba(58, 46, 38, 0.18);
+	/* Shadows: clean neutral-plum, never pure black or neon glow (DESIGN.md §2) */
+	--shadow-rest: 0 1px 3px rgba(35, 25, 32, 0.08), 0 2px 6px rgba(35, 25, 32, 0.05);
+	--shadow-lift: 0 12px 24px rgba(35, 25, 32, 0.12), 0 4px 8px rgba(35, 25, 32, 0.06);
 }
 
 @layer base {
 	html,
 	body {
-		background-color: var(--color-cream);
+		background-color: var(--color-bg);
 		color: var(--color-ink);
 		font-family: var(--font-sans);
+	}
+
+	a[href],
+	button,
+	summary,
+	select,
+	label[for],
+	label:has(> input[type='checkbox'], > input[type='radio']),
+	[role='button'],
+	[role='link'],
+	[role='tab'],
+	[role='menuitem'],
+	[role='option'],
+	[role='switch'],
+	input[type='checkbox'],
+	input[type='radio'],
+	input[type='file'],
+	input[type='submit'],
+	input[type='button'],
+	input[type='reset'],
+	input[type='range'],
+	input[type='color'] {
+		cursor: pointer;
+	}
+
+	:disabled,
+	[aria-disabled='true'] {
+		cursor: not-allowed;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		*,
+		*::before,
+		*::after {
+			animation-duration: 0.01ms !important;
+			animation-iteration-count: 1 !important;
+			transition-duration: 0.01ms !important;
+		}
 	}
 }
