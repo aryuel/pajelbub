@@ -1,21 +1,19 @@
 import { defineEnvVars } from '@sveltejs/kit/env';
-
-function requireEnv(name: string): (value: string | undefined) => string {
-	return (value) => {
-		if (!value) {
-			throw new Error(`${name} is required`);
-		}
-		return value;
-	};
-}
+import * as v from 'valibot';
 
 export const variables = defineEnvVars({
 	PUBLIC_SUPABASE_URL: {
 		public: true,
-		schema: requireEnv('PUBLIC_SUPABASE_URL')
+		schema: v.pipe(
+			v.string('PUBLIC_SUPABASE_URL is required'),
+			v.url('PUBLIC_SUPABASE_URL must be a valid URL')
+		)
 	},
 	PUBLIC_SUPABASE_PUBLISHABLE_KEY: {
 		public: true,
-		schema: requireEnv('PUBLIC_SUPABASE_PUBLISHABLE_KEY')
+		schema: v.pipe(
+			v.string('PUBLIC_SUPABASE_PUBLISHABLE_KEY is required'),
+			v.nonEmpty('PUBLIC_SUPABASE_PUBLISHABLE_KEY is required')
+		)
 	}
 });
