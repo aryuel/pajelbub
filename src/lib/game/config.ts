@@ -54,7 +54,13 @@ export const CHAT_MAX_LENGTH = 200;
 export const DISPLAY_NAME_MAX_LENGTH = 20;
 
 export const ROOM_CODE_LENGTH = 6;
+export const ROOM_CODE_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 export const ROOM_MAX_MEMBERS = 2;
+
+export const PLAYER_COLORS = {
+	host: '#CC3167',
+	guest: '#2D677B'
+} as const;
 
 export const SNAPSHOT_DEBOUNCE_MS = 5000;
 export const PEER_OFFLINE_PAUSE_MS = 30000;
